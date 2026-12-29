@@ -1,8 +1,8 @@
 {
   "factorio.versions": [
     {
-      "name": "factorio_dps",
-      "factorioPath": "c:\\factorio_dps\\bin\\x64\\factorio.exe"
+      "name": "factorio",
+      "factorioPath": "d:\\factorio_project\\_client\\bin\\x64\\factorio.exe",
     },
   ],
 }

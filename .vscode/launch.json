@@ -7,7 +7,10 @@
     {
       "type": "factorio",
       "request": "launch",
-      "name": "Factorio Mod Debug"
-    },
+      "name": "Factorio Debug Adapter",
+      "factorioArgs": [
+        "--config", "./../../config.ini"
+      ],
+    }
   ]
 }
