@@ -23,7 +23,9 @@ data:extend {
     ingredients = {
       { type = "item", name = "concrete", amount = 4 },
     },
-    results = {{type="item", name="firearm-magazine", amount=1}}
+    results = {{type="item", name="firearm-magazine", amount=1}},
+    allow_quality = false,
+    can_set_quality = false,
   },
   {
     type = "recipe",
@@ -49,6 +51,8 @@ data:extend {
     ingredients = {
       { type = "item", name = "copper-plate", amount = 4 },
     },
-    results = {{type="item", name="firearm-magazine", amount=1}}
+    results = {{type="item", name="firearm-magazine", amount=1}},
+    allow_quality = false,
+    can_set_quality = false,
   }
 }

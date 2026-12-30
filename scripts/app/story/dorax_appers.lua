@@ -79,9 +79,16 @@ DRV_TIMER_register_action("story_dorax_approach", function(tick)
       position = appers.position,
       raise_built = true,
     }
-    appers.landed = true
 
-    appers.tid = DRV_TIMER_create_tick_timer(800, "story_dorax_end")
+    if appers.entity then
+      appers.landed = true
+      appers.tid = DRV_TIMER_create_tick_timer(800, "story_dorax_end")
+    else
+      game.print{"", "[font=default-large-bold][color=yellow][Planet Depos Error][/color][/font] ", {"system-error.dorax-spawn-failed"}}
+      appers.entity = nil
+      appers.position = nil
+      appers.landed = false
+    end
   end
 end)
 

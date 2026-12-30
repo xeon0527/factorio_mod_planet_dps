@@ -105,12 +105,12 @@ local function __on_built_entity(event)
   end
 end
 
-DRV_EVENT_register_handler(defines.events.on_built_entity,                __on_built_entity);
-DRV_EVENT_register_handler(defines.events.on_robot_built_entity,          __on_built_entity);
-DRV_EVENT_register_handler(defines.events.script_raised_built,            __on_built_entity);
-DRV_EVENT_register_handler(defines.events.script_raised_revive,           __on_built_entity);
-DRV_EVENT_register_handler(defines.events.on_space_platform_built_entity, __on_built_entity);
-DRV_EVENT_register_handler(defines.events.on_entity_cloned,               __on_built_entity);
+DRV_EVENT_register_handler(defines.events.on_built_entity,                __on_built_entity)
+DRV_EVENT_register_handler(defines.events.on_robot_built_entity,          __on_built_entity)
+DRV_EVENT_register_handler(defines.events.script_raised_built,            __on_built_entity)
+DRV_EVENT_register_handler(defines.events.script_raised_revive,           __on_built_entity)
+--DRV_EVENT_register_handler(defines.events.on_space_platform_built_entity, __on_built_entity)
+DRV_EVENT_register_handler(defines.events.on_entity_cloned,               __on_built_entity)
 
 
 
@@ -139,7 +139,15 @@ local function __on_destroy_entity(event)
   end
 end
 
-DRV_EVENT_register_handler(defines.events.on_player_mined_entity,  __on_destroy_entity);
-DRV_EVENT_register_handler(defines.events.on_robot_mined_entity,   __on_destroy_entity);
-DRV_EVENT_register_handler(defines.events.on_entity_died,          __on_destroy_entity);
-DRV_EVENT_register_handler(defines.events.script_raised_destroy,   __on_destroy_entity);
+DRV_EVENT_register_handler(defines.events.on_player_mined_entity,  __on_destroy_entity)
+DRV_EVENT_register_handler(defines.events.on_robot_mined_entity,   __on_destroy_entity)
+--DRV_EVENT_register_handler(defines.events.on_entity_died,          __on_destroy_entity);
+script.on_event(defines.events.on_entity_died, __on_destroy_entity, {
+  {
+    filter = "type",
+    type = "asteroid",
+    mode = "and",
+    invert = true,
+  },
+})
+DRV_EVENT_register_handler(defines.events.script_raised_destroy,   __on_destroy_entity)
