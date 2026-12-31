@@ -1,4 +1,21 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.1
+Date: 31. 12. 2026
+  Major Features:
+    - Added DPS Subcore Lv 2. It is generated when an existing Subcore is destroyed and provides twice as many Credits.
+
+  Changes:
+    - Left-aligned the technology names in the Status UI.
+
+  Balancing:
+    - Reduced overall research costs.
+    - Reduced the DPS Engineering research effect from 100% to 75%.
+    - DPS Subcore is now immune to all damage types except its designated damage type.
+
+  Bugfixes:
+    - Fixed an issue where Planet Depos technologies were displayed above vanilla technologies in the technology tree.
+
+---------------------------------------------------------------------------------------------------
 Version: 0.6.0
 Date: 30. 12. 2026
   Major Features:

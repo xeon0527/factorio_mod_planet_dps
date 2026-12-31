@@ -17,7 +17,7 @@ data:extend {
     prerequisites = { "dps-tech_discovery-of-dorax", "dps-tech_dps-data-pack" },
     unit =
     {
-      count = 250,
+      count = 100,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -61,7 +61,7 @@ data:extend {
     prerequisites = { "dps-tech_dps-data-pack" },
     unit =
     {
-      count = 500,
+      count = 250,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -103,7 +103,7 @@ data:extend {
     prerequisites = { "dps-tech_dps-data-pack" },
     unit =
     {
-      count = 250,
+      count = 100,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -138,7 +138,7 @@ data:extend {
     prerequisites = { "dps-tech_dorax-analysis", },
     unit =
     {
-      count = 500,
+      count = 250,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -164,7 +164,7 @@ data:extend {
     prerequisites = { "dps-tech_dorax-analysis" },
     unit =
     {
-      count = 125,
+      count = 100,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -185,7 +185,7 @@ data:extend {
     prerequisites = { "dps-tech_dorax-analysis" },
     unit =
     {
-      count = 250,
+      count = 100,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},

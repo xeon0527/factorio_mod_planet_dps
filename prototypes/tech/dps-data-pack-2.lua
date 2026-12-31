@@ -18,7 +18,7 @@ data:extend {
     prerequisites = { "dps-tech_dps-data-pack2" },
     unit =
     {
-      count = 500,
+      count = 200,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -59,7 +59,7 @@ data:extend {
     prerequisites = { "dps-tech_supersonic-grenade-launcher" },
     unit =
     {
-      count_formula = "200 * (L ^ 1.1)",
+      count_formula = "100 * (L ^ 1.1)",
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -93,7 +93,7 @@ data:extend {
     prerequisites = { "dps-tech_dps-data-pack2" },
     unit =
     {
-      count = 1000,
+      count = 500,
       ingredients =
       {
         {"dps-item_dps-data-pack",  1},
@@ -124,7 +124,7 @@ data:extend {
     prerequisites = { "dps-tech_dps-data-pack2" },
     unit =
     {
-      count = 1000,
+      count = 250,
       ingredients =
       {
         {"dps-item_dps-data-pack",  1},

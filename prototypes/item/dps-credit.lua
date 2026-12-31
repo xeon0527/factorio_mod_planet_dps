@@ -21,9 +21,9 @@ local function _create_credit(endfix, order, icon_path)
 end
 
 
-_create_credit("n", "a", "__space-exploration-graphics__/graphics/icons/observation-frame-radio.png")
-_create_credit("k", "b", "__space-exploration-graphics__/graphics/icons/observation-frame-microwave.png")
-_create_credit("m", "c", "__space-exploration-graphics__/graphics/icons/observation-frame-infrared.png")
-_create_credit("g", "d", "__space-exploration-graphics__/graphics/icons/observation-frame-visible.png")
-_create_credit("t", "e", "__space-exploration-graphics__/graphics/icons/observation-frame-xray.png")
-_create_credit("p", "f", "__space-exploration-graphics__/graphics/icons/observation-frame-gammaray.png")
+_create_credit("n", "dps-a", "__space-exploration-graphics__/graphics/icons/observation-frame-radio.png")
+_create_credit("k", "dps-b", "__space-exploration-graphics__/graphics/icons/observation-frame-microwave.png")
+_create_credit("m", "dps-c", "__space-exploration-graphics__/graphics/icons/observation-frame-infrared.png")
+_create_credit("g", "dps-d", "__space-exploration-graphics__/graphics/icons/observation-frame-visible.png")
+_create_credit("t", "dps-e", "__space-exploration-graphics__/graphics/icons/observation-frame-xray.png")
+_create_credit("p", "dps-f", "__space-exploration-graphics__/graphics/icons/observation-frame-gammaray.png")

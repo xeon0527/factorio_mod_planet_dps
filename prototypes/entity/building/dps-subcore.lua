@@ -1,156 +1,116 @@
 require("global/_hdr")
 local hit_effects = require("__base__.prototypes.entity.hit-effects")
 
-data:extend {
-  {
-    type = "proxy-container",
-    name = "dps-building_dps-subcore",
-    icons = {
-      {
-        icon = "__space-exploration-graphics__/graphics/icons/rocket-landing-pad.png",
-        icon_size = 64,
-        tint = { 1, 0.5, 0.5 },
-      }
-    },
-    flags = {
-      "placeable-enemy",
-      "not-rotatable",
-      "not-repairable",
-      "not-blueprintable",
-      "hide-alt-info",
-      "not-flammable",
-      "no-automated-item-removal",
-      "no-automated-item-insertion",
-      "not-upgradable",
-      "not-in-made-in",
-    },
-    map_color = { 1, 0, 0 },
-    --hidden = true,
-    --hidden_in_factoriopedia = true,
-    draw_inventory_content = true,
-    order = "zzz",
-    subgroup = "enemies",
+local dps_subcore = {
+  type = "proxy-container",
+  name = "dps-building_dps-subcore",
+  icons = {
+    {
+      icon = "__space-exploration-graphics__/graphics/icons/rocket-landing-pad.png",
+      icon_size = 64,
+      tint = { 1, 0, 0 },
+    }
+  },
+  flags = {
+    "placeable-enemy",
+    "not-rotatable",
+    "not-repairable",
+    "not-blueprintable",
+    "hide-alt-info",
+    "not-flammable",
+    "no-automated-item-removal",
+    "no-automated-item-insertion",
+    "not-upgradable",
+    "not-in-made-in",
+  },
+  map_color = { 1, 0, 0 },
+  --hidden = true,
+  --hidden_in_factoriopedia = true,
+  draw_inventory_content = true,
+  order = "zzz",
+  subgroup = "enemies",
 
-    corpse = "lab-remnants",
-    dying_explosion = "lab-explosion",
-    collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
-    selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
-    damaged_trigger_effect = hit_effects.entity(),
+  corpse = "lab-remnants",
+  dying_explosion = "lab-explosion",
+  collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
+  selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
+  damaged_trigger_effect = hit_effects.entity(),
 
-    autoplace = {
-      probability_expression = "voronoi_spot_noise {x = x,\z
-                                                    y = y,\z
-                                                    seed0 = map_seed,\z
-                                                    seed1 = 257,\z
-                                                    grid_size = 175,\z
-                                                    distance_type = 'euclidean',\z
-                                                    jitter = 0.7\z
-                                                  } < (1/174)",
-      force = "enemy",
-    },
-    
-    max_health = 1000000,
-    resistances = {
-      {
-        type = "fire",
-        decrease = 0,
-        percent = 100
-      },
-      {
-        type = "physical",
-        decrease = 0,
-        percent = 0
-      },
-      {
-        type = "impact",
-        decrease = 0,
-        percent = 0
-      },
-      {
-        type = "explosion",
-        decrease = 0,
-        percent = 0,
-      },
-      {
-        type = "poison",
-        decrease = 0,
-        percent = 100
-      },
-      {
-        type = "acid",
-        decrease = 0,
-        percent = 100
-      },
-      {
-        type = "laser",
-        decrease = 0,
-        percent = 100
-      },
-      {
-        type = "electric",
-        decrease = 0,
-        percent = 100
-      },
-      {
-        type = "dps-damage-type_dps",
-        decrease = 0,
-        percent = 0,
-      },
-    },
-    healing_per_tick = 0,
-    inventory_size = 100,
+  autoplace = {
+    probability_expression = "voronoi_spot_noise {x = x,\z
+                                                  y = y,\z
+                                                  seed0 = map_seed,\z
+                                                  seed1 = 257,\z
+                                                  grid_size = 175,\z
+                                                  distance_type = 'euclidean',\z
+                                                  jitter = 0.7\z
+                                                } < (1/174)",
+    force = "enemy",
+  },
+  
+  max_health = 1000000,
+  resistances = {
+    { type = "physical", decrease = 0, percent = 0 },
+    { type = "impact", decrease = 0, percent = 0 },
+    { type = "explosion", decrease = 0, percent = 0, },
+    { type = "dps-damage-type_dps", decrease = 0, percent = 0, },
+  },
+  healing_per_tick = 0,
+  inventory_size = 100,
 
-    is_military_target = true,
-    quality_affects_inventory_size = false,
-    draw_copper_wires = false,
-    draw_circuit_wires = false,
+  is_military_target = true,
+  quality_affects_inventory_size = false,
+  draw_copper_wires = false,
+  draw_circuit_wires = false,
 
-    picture = {
-      layers = {
-        {
-          filename = "__space-exploration-graphics-5__/graphics/entity/rocket-landing-pad/rocket-landing-pad.png",
-          width = 704,
-          height = 768,
-          shift = util.by_pixel(0, 0),
-          scale = 0.15,
-          --tint = { 1, 0.5, 0.5 },
-        },
-        {
-          filename = "__base__/graphics/entity/lab/lab.png",
-          width = 194,
-          height = 174,
-          shift = util.by_pixel(0, -9),
-          scale = 0.25,
-          tint = { 1, 0.8, 0.8 },
-        },
-      },
-    },
-
-    stateless_visualisation = {
+  picture = {
+    layers = {
       {
-        count = 1,
-        render_layer = "object",
-        animation = {
-          layers = {
-            {
-              filename = "__base__/graphics/entity/lab/lab-light.png",
-              blend_mode = "additive",
-              draw_as_glow = true,
-              width = 216,
-              height = 194,
-              frame_count = 33,
-              line_length = 11,
-              animation_speed = 1,
-              shift = util.by_pixel(0, -9),
-              scale = 0.5,
-              tint = { 1.0, 0.0, 0.0 },
-            }
-          }
-        }
-      }
+        filename = "__space-exploration-graphics-5__/graphics/entity/rocket-landing-pad/rocket-landing-pad.png",
+        width = 704,
+        height = 768,
+        shift = util.by_pixel(0, 0),
+        scale = 0.15,
+      },
+      {
+        filename = "__base__/graphics/entity/lab/lab.png",
+        width = 194,
+        height = 174,
+        shift = util.by_pixel(0, -9),
+        scale = 0.25,
+        tint = { 1, 0.0, 0.0 },
+      },
     },
   },
 
+  stateless_visualisation = {
+    {
+      count = 1,
+      render_layer = "object",
+      animation = {
+        layers = {
+          {
+            filename = "__base__/graphics/entity/lab/lab-light.png",
+            blend_mode = "additive",
+            draw_as_glow = true,
+            width = 216,
+            height = 194,
+            frame_count = 33,
+            line_length = 11,
+            animation_speed = 1,
+            shift = util.by_pixel(0, -9),
+            scale = 0.5,
+            tint = { 0.3, 0.3, 0.3 },
+          }
+        }
+      }
+    }
+  },
+}
+
+
+data:extend {
+  dps_subcore,
   {
     type = "container",
     name = "dps-building_dps-subcore-container",
@@ -191,3 +151,20 @@ data:extend {
     selectable_in_game = false,
   }
 }
+
+
+
+local dps_subcore_lv = table.deepcopy(dps_subcore)
+dps_subcore_lv.autoplace = nil
+
+dps_subcore_lv.name = "dps-building_dps-subcore-2"
+dps_subcore_lv.icons[1].tint = { 1.0, 0.66, 0.0}
+dps_subcore_lv.picture.layers[2].tint = { 1.0, 0.66, 0.0}
+dps_subcore_lv.resistances = {
+  { type = "physical", decrease = 0, percent = 99.9 },
+  { type = "impact", decrease = 0, percent = 99.9 },
+  { type = "explosion", decrease = 0, percent = 99.9, },
+  { type = "dps-damage-type_dps", decrease = 0, percent = 99.9, },
+},
+
+data:extend { dps_subcore_lv }

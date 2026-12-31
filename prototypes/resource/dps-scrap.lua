@@ -15,6 +15,7 @@ _resource.icons = {
     tint = _tint_color,
   }
 }
+_resource.order = "zzz-dps-a"
 _resource.minable = _scrap.minable
 _resource.minable.mining_time = 0.25
 _resource.minable.result = "dps-resource_dps-scrap"
@@ -45,6 +46,7 @@ data:extend { _resource,
         tint = _tint_color,
       }
     },
+    order = "zzz-dps-a",
     pictures =
     {
       { size = 64, filename = "__space-age__/graphics/icons/scrap.png",   scale = 0.5, mipmap_count = 4, tint = _tint_color },

@@ -149,11 +149,12 @@ _gui_root[_prefix.."item-icon"] = {
 _gui_root[_prefix.."item-name"] = {
   type = "label_style",
   parent = "label",
-  width  = _name_width,
+  width  = _name_width - 20,
   height = _item_height,
-  horizontal_align = "center",
+  horizontal_align = "left",
   vertical_align = "center",
   padding = _item_padding,
+  left_margin = 20,
 }
 
 _gui_root[_prefix.."item-level"] = {

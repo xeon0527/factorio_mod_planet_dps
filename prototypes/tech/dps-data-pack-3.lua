@@ -34,7 +34,7 @@ data:extend {
     prerequisites = { "dps-tech_dps-data-pack3" },
     unit =
     {
-      count = 500,
+      count = 250,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},
@@ -53,7 +53,7 @@ data:extend {
     prerequisites = { "dps-tech_dps-data-pack3" ,"automation-3"},
     unit =
     {
-      count = 500,
+      count = 250,
       ingredients =
       {
         {"dps-item_dps-data-pack", 1},

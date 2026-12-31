@@ -41,8 +41,8 @@ local function _create_dps_engineering(tech_name, modifier)
   data.raw["technology"][tech_name].effects = ammo_damage_table
 end
 
-local function _setup_dorax_resistances()
-  local dorax_resistances_old = data.raw["proxy-container"]["dps-special_dorax"].resistances or {}
+local function _setup_resistances(data_raw)
+  local dorax_resistances_old = data_raw.resistances or {}
   local dorax_resistances = {}
 
   for _, v in pairs(data.raw["damage-type"]) do
@@ -65,7 +65,7 @@ local function _setup_dorax_resistances()
     table.insert(dorax_resistances, v)
   end
 
-  data.raw["proxy-container"]["dps-special_dorax"].resistances = dorax_resistances
+  data_raw.resistances = dorax_resistances
 end
 
 local function _setup_armory_recipe()
@@ -102,20 +102,11 @@ local function _setup_armory_recipe()
   end
 end
 
-local function _all_technology_setup()
-  for _, tech in pairs(data.raw["technology"]) do
-    if util.string_starts_with(tech.name, "dps-tech_") then
-      tech.allows_productivity = true
-      tech.ignore_tech_cost_multiplier = false
-      tech.order = "zzz-dps"
-    end
-  end
-end
-
 _setup_supersonic_grenade_damage_modifier()
-_create_dps_engineering("dps-tech_basic-dps-engineering", 1.0)
-_create_dps_engineering("dps-tech_advanced-dps-engineering", 1.0)
+_create_dps_engineering("dps-tech_basic-dps-engineering", 0.75)
+_create_dps_engineering("dps-tech_advanced-dps-engineering", 0.75)
 
-_setup_dorax_resistances()
+_setup_resistances(data.raw["proxy-container"]["dps-special_dorax"])
+_setup_resistances(data.raw["proxy-container"]["dps-building_dps-subcore"])
+_setup_resistances(data.raw["proxy-container"]["dps-building_dps-subcore-2"])
 _setup_armory_recipe()
-_all_technology_setup()

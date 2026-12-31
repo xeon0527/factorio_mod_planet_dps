@@ -9,7 +9,7 @@ data:extend {
       { icon = "__space-exploration-graphics__/graphics/icons/catalogue/deep-2.png", },
       { icon = "__space-exploration-graphics__/graphics/icons/catalogue/mask-2.png", tint = {1, 1, 0} }
     },
-    order = "a",
+    order = "zzz-dps-a",
     subgroup = "dps-item-subgroup_science",
 
     inventory_move_sound = item_sounds.science_inventory_move,
@@ -53,7 +53,7 @@ data:extend {
       { icon = "__space-exploration-graphics__/graphics/icons/catalogue/deep-3.png", },
       { icon = "__space-exploration-graphics__/graphics/icons/catalogue/mask-3.png", tint = {1, 1, 0} }
     },
-    order = "a",
+    order = "zzz-dps-a",
     subgroup = "dps-item-subgroup_science",
 
     inventory_move_sound = item_sounds.science_inventory_move,
@@ -101,7 +101,7 @@ data:extend {
       { icon = "__space-exploration-graphics__/graphics/icons/catalogue/deep-4.png", },
       { icon = "__space-exploration-graphics__/graphics/icons/catalogue/mask-4.png", tint = {1, 1, 0} }
     },
-    order = "a",
+    order = "zzz-dps-a",
     subgroup = "dps-item-subgroup_science",
 
     inventory_move_sound = item_sounds.science_inventory_move,

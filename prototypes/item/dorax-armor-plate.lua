@@ -14,7 +14,7 @@ data:extend {
     default_import_location = "dps-planet_dps",
     weight = 1000*tons,
 
-    order = "d",
+    order = "dps-d",
     flags = {
       "always-show",
     },

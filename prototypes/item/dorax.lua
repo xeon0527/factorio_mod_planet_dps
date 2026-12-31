@@ -14,7 +14,7 @@ data:extend {
     default_import_location = "dps-planet_dps",
     weight = 1000*tons,
 
-    order = "b",
+    order = "zzz-dps-b",
     flags = {
       "always-show",
     },
@@ -33,7 +33,7 @@ data:extend {
     default_import_location = "dps-planet_dps",
     weight = 1000*tons,
 
-    order = "c",
+    order = "zzz-dps-c",
     flags = {
       "always-show",
     },

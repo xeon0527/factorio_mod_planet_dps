@@ -43,15 +43,17 @@ local function _entity_created(entity)
 end
 
 DRV_EVENT_register_built_entity_handler(function(event)
-  if event.entity_name == "dps-building_dps-subcore" and
-      not event.is_ghost and
-      event.entity.surface.name == "dps-planet_dps" then
+  if not event.is_ghost and
+      event.entity.surface.name == "dps-planet_dps" and
+      util.string_starts_with(event.entity.name, "dps-building_dps-subcore") then
     _entity_created(event.entity)
   end
 end)
 
 DRV_EVENT_register_destroy_entity_handler(function(event)
-  if event.entity.name == "dps-building_dps-subcore" and event.entity.surface.name == "dps-planet_dps" then
+  if event.entity.surface.name == "dps-planet_dps" and
+      util.string_starts_with(event.entity.name, "dps-building_dps-subcore") then
+
     local entities = DRV_STORAGE_get(_STOR_NAME, {})
     
     if entities[event.entity.unit_number] then
@@ -60,6 +62,15 @@ DRV_EVENT_register_destroy_entity_handler(function(event)
     end
     
     DRV_STORAGE_set(_STOR_NAME, entities)
+
+    if event.entity.health <= 0 and event.entity.name == "dps-building_dps-subcore" then
+      local c = __LIB__.entity.ensure(event.entity.surface, {
+        name = "dps-building_dps-subcore-2",
+        position = event.entity.position,
+        force = "enemy",
+      })
+      _entity_created(c)
+    end
   end
 end)
 
@@ -76,7 +87,7 @@ script.on_event(defines.events.on_entity_damaged, function(_event)
 end, {
   {
     filter = "name",
-    name = "dps-building_dps-subcore",
+    name = "dps-building_dps-subcore-2",
     mode = "and",
   },
   {
@@ -87,7 +98,7 @@ end, {
   }
 })
 
-DRV_TIMER_create_static_tick_handler(function()
+DRV_TIMER_create_static_tick_60_handler(function()
   local _trigger_dps_credit_translator = false
   local _trigger_dps_credit_exchange = false
   local _trigger_dps_data_pack = false
@@ -100,55 +111,57 @@ DRV_TIMER_create_static_tick_handler(function()
         entity.health = entity.max_health
       end
 
-      item.dps_queue[1] = item.dps_queue[1] + damage
-      item.dps_queue_idx = item.dps_queue_idx + 1
-      if item.dps_queue_idx >= 60 then
-        item.dps_queue_idx = 1
+      local credit = damage
+      if entity.name == "dps-building_dps-subcore-2" then
+        damage = damage * 1000.0
+        credit = damage * 2
+      end
 
-        local average = item.dps_queue[1]
-        item.dps_queue[1] = 0
+      if damage >= 1 then
+        rendering.draw_text {
+          text = math.floor(damage),
+          surface = entity.surface,
+          target = { type = "entity", entity = entity },
+          color = { 1.0, 0.66, 0.66,},
+          scale = 2.0,
+          time_to_live = 60,
+          forces = nil,
+          players = nil,
+          alignment = "center",
+          vertical_alignment = "middle",
+        }
 
-        if average >= 1 then
-          rendering.draw_text {
-            text = math.floor(average),
-            surface = entity.surface,
-            target = { type = "entity", entity = entity },
-            color = { 1.0, 0.66, 0.66,},
-            scale = 2.0,
-            time_to_live = 60,
-            forces = nil,
-            players = nil,
-            alignment = "center",
-            vertical_alignment = "middle",
-          }
+        _trigger_dps_credit_translator = true
+        if damage >= 1000 then
+          _trigger_dps_credit_exchange = true
+          if damage >= 5000 then
+            _trigger_dps_data_pack = true
+          end
+        end
 
-          _trigger_dps_credit_translator = true
-          if average >= 1000 then
-            _trigger_dps_credit_exchange = true
-            if average >= 5000 then
-              _trigger_dps_data_pack = true
-            end
-          end
+        local container = item.container
+        if credit >= 1000000000000 then
+          container.insert { name = "dps-item_dps-credit_t", count = credit / 1000000000000 }
+          credit = credit % 1000000000000
+        end
 
-          local container = item.container
-          if average >= 1000000000 then
-            container.insert { name = "dps-item_dps-credit_g", count = average / 1000000000 }
-            average = average % 1000000000
-          end
-          
-          if average >= 1000000 then
-            container.insert { name = "dps-item_dps-credit_m", count = average / 1000000 }
-            average = average % 1000000
-          end
-          
-          if average >= 1000 then
-            container.insert { name = "dps-item_dps-credit_k", count = average / 1000 }
-            average = average % 1000
-          end
-          
-          if average >= 1 then
-            container.insert { name = "dps-item_dps-credit_n", count = average }
-          end
+        if credit >= 1000000000 then
+          container.insert { name = "dps-item_dps-credit_g", count = credit / 1000000000 }
+          credit = credit % 1000000000
+        end
+        
+        if credit >= 1000000 then
+          container.insert { name = "dps-item_dps-credit_m", count = credit / 1000000 }
+          credit = credit % 1000000
+        end
+        
+        if credit >= 1000 then
+          container.insert { name = "dps-item_dps-credit_k", count = credit / 1000 }
+          credit = credit % 1000
+        end
+        
+        if credit >= 1 then
+          container.insert { name = "dps-item_dps-credit_n", count = credit }
         end
       end
     end
